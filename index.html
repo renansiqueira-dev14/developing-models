@@ -44,6 +44,11 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,bord
 header.solid{background:rgba(251,250,248,.94);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
 header.on-hero{color:#fff}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+/* logo 3 encostada no canto superior esquerdo: a barra do topo não
+   segue o limite de 1440px do conteúdo, senão em tela larga a logo
+   flutua longe do canto */
+header .wrap{max-width:none;padding-left:16px;padding-right:16px}
+@media(min-width:900px){header .wrap{padding-left:28px;padding-right:28px}}
 /* logo oficial (opção 3): DEVELOPING MODELS em letras espaçadas entre
    linhas finas, recriada em texto — nítida em qualquer tamanho e na cor
    do contexto (branca sobre a foto do hero, preta sobre fundo claro) */
@@ -913,7 +918,7 @@ function actions(m){
 /* ---------- pages ---------- */
 function pageHome(){
   var feat=[MODELS[0],MODELS[3],MODELS[1],MODELS[6]];
-  return '<div class="hero"><img src="'+IMG.i3+' alt="Developing Models">'
+  return '<div class="hero"><img src="'+IMG.i3+'" alt="Developing Models">'
    +'<div class="hero-txt">'
    +'<h1>Developing<br><em>Models</em></h1><p>'+t().heroSub+"</p>"
    +'<div class="hero-cta"><a class="btn light" href="#/elenco">'+t().seeRoster+'</a>'
@@ -953,8 +958,8 @@ function stepsBand(){
 }
 function dualBand(){
   return '<div class="dual">'
-   +'<a href="#/elenco"><img src="'+IMG.i7+' alt="'+t().dualHire+'" loading="lazy"><div class="dt"><span class="over">'+t().dualHireOver+"</span><h3>"+t().dualHire+"</h3><p>"+t().dualHireP+'</p><span class="go">'+t().seeRoster+" →</span></div></a>"
-   +'<a href="#/candidatura"><img src="'+IMG.i4+' alt="'+t().dualScout+'" loading="lazy"><div class="dt"><span class="over">'+t().dualScoutOver+"</span><h3>"+t().dualScout+"</h3><p>"+t().dualScoutP+'</p><span class="go">'+t().scouted+" →</span></div></a></div>";
+   +'<a href="#/elenco"><img src="'+IMG.i7+'" alt="'+t().dualHire+'" loading="lazy"><div class="dt"><span class="over">'+t().dualHireOver+"</span><h3>"+t().dualHire+"</h3><p>"+t().dualHireP+'</p><span class="go">'+t().seeRoster+" →</span></div></a>"
+   +'<a href="#/candidatura"><img src="'+IMG.i4+'" alt="'+t().dualScout+'" loading="lazy"><div class="dt"><span class="over">'+t().dualScoutOver+"</span><h3>"+t().dualScout+"</h3><p>"+t().dualScoutP+'</p><span class="go">'+t().scouted+" →</span></div></a></div>";
 }
 function ctaBand(){
   return '<div class="cta-band">'+logoHTML()+'<h2>'+t().ctaTitle+"</h2><p>"+t().ctaP+'</p>'
@@ -1062,7 +1067,7 @@ function pagePols(m){
 }
 function pageAbout(){
   return '<div class="wrap page-top"><div class="over">'+t().aboutOver+"</div><h1>"+t().aboutTitle+"</h1>"
-   +'<section><div class="split"><figure><img class="tall" src="'+IMG.i14+' alt="Flora Lis Ayres"><figcaption class="fig-logo">'+logoHTML()+'</figcaption></figure>'
+   +'<section><div class="split"><figure><img class="tall" src="'+IMG.i14+'" alt="Flora Lis Ayres"><figcaption class="fig-logo">'+logoHTML()+'</figcaption></figure>'
    +'<div class="prose"><p class="big">'+t().aboutBig+"</p><p>"+t().aboutP1+"</p><p>"+t().aboutP2+"</p><p>"+t().aboutP3+"</p>"
    +'<p style="font-family:var(--serif);font-style:italic;font-size:24px">Flora Lis Ayres<br><span style="font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)">'+t().founder+"</span></p></div></div>"
    +'<div class="pillars">'+t().pillars.map(function(p,i){
@@ -1092,7 +1097,7 @@ function pageContact(){
 function pageScout(){
   return '<div class="wrap page-top"><div class="over">'+t().scoutOver+"</div><h1>"+t().scoutTitle+"</h1>"
    +'<p class="lead">'+t().scoutLead+"</p>"
-   +'<section><div class="split"><div><img class="tall" src="'+IMG.i4+' alt="Get Scouted" style="margin-bottom:36px">'
+   +'<section><div class="split"><div><img class="tall" src="'+IMG.i4+'" alt="Get Scouted" style="margin-bottom:36px">'
    +'<ol class="guide">'+t().guide.map(function(g){return "<li>"+g+"</li>"}).join("")+"</ol></div>"
    +'<form class="js-form" novalidate><div class="form-err" id="sErr" role="alert"></div>'
    +'<div class="frow two"><div><label>'+t().formName+' *</label><input aria-label="'+t().formName+'\" id="sName" autocomplete="name" required></div>'
